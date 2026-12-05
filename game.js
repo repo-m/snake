@@ -294,6 +294,6 @@ const CREDIT = "Made by m · built by hq · powered by Claude";
 
   newGame();
   mode = 'ready';
-  showOverlay('Snake', 'Tap to start. Swipe, or use arrow keys / WASD.', 'Start');
+  showOverlay('Snake', 'Tap to start. Swipe to turn.', 'Start');
   resize();
 })();

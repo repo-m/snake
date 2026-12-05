@@ -1,6 +1,23 @@
 // Browser glue for the Snake game: canvas rendering, touch/keyboard input,
 // HUD, overlay and the game loop. Game rules live in snake.js.
 const CREDIT = "Made by m · built with Claude";
+const DEATH_LINES = [
+  "The snake needed a break.",
+  "Even m's grandma scores more.",
+  "That wall came out of nowhere.",
+  "Tasty… but not your own tail.",
+  "Short nap, long snake.",
+  "The board was smaller than it looked.",
+  "Bold move. Wrong direction.",
+  "Snakes are not known for their brakes.",
+  "A bit of a plot twist there.",
+  "The apple was worth it, probably.",
+  "Gravity is not your friend today.",
+  "Nice try, pixel explorer.",
+  "Turns out walls are firm.",
+  "Your tail said no.",
+  "Ssssorry about that."
+];
 
 (function () {
   'use strict';
@@ -178,6 +195,16 @@ const CREDIT = "Made by m · built with Claude";
     startRunning();
   }
 
+  var lastDeathIndex = -1;
+
+  // Random death line, never the same one twice in a row.
+  function pickDeathLine() {
+    var i = Math.floor(Math.random() * DEATH_LINES.length);
+    if (i === lastDeathIndex) i = (i + 1) % DEATH_LINES.length;
+    lastDeathIndex = i;
+    return DEATH_LINES[i];
+  }
+
   function endGame() {
     mode = 'over';
     clearTimeout(timer);
@@ -189,6 +216,7 @@ const CREDIT = "Made by m · built with Claude";
     updateHud();
     var title = game.won ? 'You filled the board!' : 'Game over';
     var text = 'Score ' + game.score + (isNewBest && game.score > 0 ? ' · New best!' : '');
+    if (!game.won) text = pickDeathLine() + ' ' + text;
     showOverlay(title, text, 'Restart');
   }
 

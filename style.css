@@ -106,7 +106,7 @@ body {
   text-align: center;
   background: rgba(11, 15, 25, 0.82);
   backdrop-filter: blur(2px);
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .overlay h2 {
@@ -134,6 +134,42 @@ body {
   box-shadow: 0 6px 18px rgba(134, 239, 172, 0.3);
   cursor: pointer;
   touch-action: manipulation;
+}
+
+.btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.overlay button.secondary {
+  color: #e5e7eb;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.pause-btn {
+  appearance: none;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #86efac;
+  font-size: 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pause-btn:disabled {
+  opacity: 0.4;
+}
+
+.credit {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  text-align: center;
 }
 
 .overlay button:focus-visible {

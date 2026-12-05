@@ -1,5 +1,7 @@
 // Browser glue for the Snake game: canvas rendering, touch/keyboard input,
 // HUD, overlay and the game loop. Game rules live in snake.js.
+const CREDIT = "Made by m \u00b7 built with Claude";
+
 (function () {
   'use strict';
 
@@ -26,6 +28,9 @@
   var overlayTitle = document.getElementById('overlay-title');
   var overlayText = document.getElementById('overlay-text');
   var actionBtn = document.getElementById('action');
+  var restartBtn = document.getElementById('restart');
+  var pauseBtn = document.getElementById('pause');
+  document.getElementById('credit').textContent = CREDIT;
 
   // 'ready' (before first start), 'running', 'paused', 'over'
   var mode = 'ready';
@@ -114,7 +119,8 @@
     bestEl.textContent = String(best);
   }
 
-  function showOverlay(title, text, buttonLabel) {
+  function showOverlay(title, text, buttonLabel, showRestart) {
+    restartBtn.hidden = !showRestart;
     overlayTitle.textContent = title;
     overlayText.textContent = text;
     actionBtn.textContent = buttonLabel;
@@ -155,6 +161,7 @@
   }
 
   function start() {
+    clearTimeout(timer);
     newGame();
     startRunning();
   }
@@ -163,7 +170,7 @@
     if (mode !== 'running') return;
     mode = 'paused';
     clearTimeout(timer);
-    showOverlay('Paused', 'Tap or press P to keep going.', 'Resume');
+    showOverlay('Paused', 'Paused \u2014 tap to continue', 'Resume', true);
   }
 
   function resume() {
@@ -188,7 +195,12 @@
   // Tap on the canvas or the button: start or resume. After game over only
   // the Restart button starts a new game, so a stray tap cannot reset it.
   function tapAction() {
-    if (mode === 'ready') start();
+    if (mode === 'ready' || mode === 'over') start();
+    else if (mode === 'paused') resume();
+  }
+
+  function togglePause() {
+    if (mode === 'running') pause();
     else if (mode === 'paused') resume();
   }
 
@@ -223,9 +235,8 @@
     }
     if (e.key === 'p' || e.key === 'P' || e.key === ' ') {
       e.preventDefault();
-      if (mode === 'running') pause();
-      else if (mode === 'paused') resume();
-      else if (mode === 'ready') start();
+      if (mode === 'ready') start();
+      else togglePause();
     }
   });
 
@@ -255,7 +266,7 @@
     var wasTap = !pointer.moved;
     pointer = null;
     if (wasTap && e.type === 'pointerup') {
-      if (mode === 'running') return;
+      if (mode === 'running' || mode === 'over') return;
       tapAction();
     }
   }
@@ -267,6 +278,12 @@
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 
   actionBtn.addEventListener('click', tapAction);
+  overlay.addEventListener('click', function (e) {
+    if (e.target !== overlay && e.target !== overlayTitle && e.target !== overlayText) return;
+    if (mode === 'paused' || mode === 'ready') tapAction();
+  });
+  restartBtn.addEventListener('click', start);
+  pauseBtn.addEventListener('click', togglePause);
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) pause();

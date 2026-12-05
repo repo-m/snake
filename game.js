@@ -1,6 +1,6 @@
 // Browser glue for the Snake game: canvas rendering, touch/keyboard input,
 // HUD, overlay and the game loop. Game rules live in snake.js.
-const CREDIT = "Made by m · built by hq · powered by Claude";
+const CREDIT = "Made by m · built with Claude";
 
 (function () {
   'use strict';
